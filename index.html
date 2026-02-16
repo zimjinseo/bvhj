@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>예비 드라마 기획 PD를 위한 SNS 채널 전략 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #fdfbf7; /* Warm neutral background */
+            color: #1f2937;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .active-tab {
+            border-bottom: 2px solid #ea580c; /* Orange-600 */
+            color: #ea580c;
+            font-weight: 700;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Professional - #fdfbf7 (Background), #1f2937 (Text), #ea580c (Accent/Drama) -->
+    <!-- Application Structure Plan: 
+         1. Header: Branding and core Identity (Names/Catchphrase).
+         2. Strategy Dashboard: Interactive cards for Copyright safety and Scope (Drama vs. Others).
+         3. Growth Roadmap: A timeline/step visualization for reaching 1000 followers.
+         4. Content Lab (The Core): A tabbed interface simulating the 3 Portfolio Pillars (Analysis, Planning, Character).
+            - Analysis: Uses Chart.js to visually demonstrate data analysis skills.
+            - Planning: Interactive flip/reveal for remake ideas.
+            - Character: Radar chart for character trait analysis.
+         5. Routine Planner: Visual calendar for consistency strategy.
+         Designed to guide the user from "Concept" -> "Rules" -> "Execution" -> "Habit".
+    -->
+    <!-- Visualization & Content Choices:
+         - Identity: Text cards for clear name suggestions.
+         - Copyright: Interactive Status Cards (Safe vs Risky) to clarify rules.
+         - Content Analysis: Line/Bar Combo Chart (Chart.js) to show how to visualize Ratings vs Buzz (Goal: Inform/Analyze).
+         - Character Study: Radar Chart (Chart.js) to visualize character traits (Goal: Relationships/Deep Dive).
+         - Routine: CSS Grid Calendar to visualize the 70/30 rule.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Identity Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">🎬 Drama PD Portfolio Guide</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-500">
+                <a href="#identity" class="hover:text-orange-600 transition">정체성</a>
+                <a href="#strategy" class="hover:text-orange-600 transition">운영 전략</a>
+                <a href="#content-lab" class="hover:text-orange-600 transition">콘텐츠 기획</a>
+                <a href="#routine" class="hover:text-orange-600 transition">루틴</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- Intro Text -->
+        <section class="text-center space-y-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+                드라마 기획 PD를 꿈꾸는 당신,<br><span class="text-orange-600">인스타그램</span>으로 증명하라
+            </h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                단순한 '리뷰어'가 아닌 '기획자'의 시선을 담아야 합니다. 
+                아래 인터랙티브 가이드를 통해 채널의 방향성을 잡고 포트폴리오를 설계해보세요.
+            </p>
+        </section>
+
+        <!-- 1. Identity Section -->
+        <section id="identity" class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+            <div class="mb-6 border-l-4 border-orange-500 pl-4">
+                <h3 class="text-2xl font-bold text-gray-800">01. 채널 정체성 (Identity)</h3>
+                <p class="text-gray-500 mt-1">전문성을 드러내면서도 대중에게 어필할 수 있는 네이밍과 컨셉입니다.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Naming Ideas -->
+                <div class="space-y-4">
+                    <h4 class="font-semibold text-lg text-gray-700">📌 추천 채널명</h4>
+                    <div class="grid gap-3">
+                        <button class="text-left p-4 rounded-lg bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-orange-200 transition group">
+                            <span class="block font-bold text-gray-900 group-hover:text-orange-700">드라마기획노트 (Drama_Note)</span>
+                            <span class="text-sm text-gray-500">직관적이고 전문적인 느낌을 줍니다.</span>
+                        </button>
+                        <button class="text-left p-4 rounded-lg bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-orange-200 transition group">
+                            <span class="block font-bold text-gray-900 group-hover:text-orange-700">신입PD의 시선 (PD_View)</span>
+                            <span class="text-sm text-gray-500">지망생의 성장 서사를 부여하여 응원을 유도합니다.</span>
+                        </button>
+                        <button class="text-left p-4 rounded-lg bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-orange-200 transition group">
+                            <span class="block font-bold text-gray-900 group-hover:text-orange-700">드라마 뜯어보기 (Drama_Unboxing)</span>
+                            <span class="text-sm text-gray-500">기획 요소를 하나하나 분석한다는 의미입니다.</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catchphrase -->
+                <div class="flex flex-col justify-center bg-gray-900 text-white p-6 rounded-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-orange-500 rounded-full opacity-20"></div>
+                    <h4 class="text-gray-400 text-sm font-medium mb-2 uppercase tracking-wide">New Catchphrase</h4>
+                    <p class="text-2xl font-bold leading-relaxed">
+                        "드라마를 사랑해서<br>
+                        <span class="text-orange-400">뜯어보는</span><br>
+                        예비 기획자"
+                    </p>
+                    <p class="mt-4 text-sm text-gray-400 border-t border-gray-700 pt-4">
+                        기존의 "애매하지만..."은 전문성이 부족해 보일 수 있습니다. '연구', '분석', '기획' 키워드를 강조하세요.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Strategy Dashboard -->
+        <section id="strategy" class="space-y-6">
+            <div class="mb-2 border-l-4 border-orange-500 pl-4">
+                <h3 class="text-2xl font-bold text-gray-800">02. 운영 전략 대시보드</h3>
+                <p class="text-gray-500 mt-1">저작권 이슈 해결과 팔로워 1,000명 달성을 위한 실전 가이드입니다.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Copyright Zone -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h4 class="font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="bg-red-100 text-red-600 py-1 px-2 rounded text-xs mr-2">Critical</span>
+                        저작권 안전 지대
+                    </h4>
+                    <div class="space-y-3" id="copyright-list">
+                        <!-- JS will populate interactive toggles here -->
+                    </div>
+                </div>
+
+                <!-- Growth Strategy -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h4 class="font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="bg-green-100 text-green-600 py-1 px-2 rounded text-xs mr-2">Goal</span>
+                        팔로워 1,000명 로드맵
+                    </h4>
+                    <div class="relative pl-4 border-l-2 border-gray-200 space-y-6">
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-1 w-4 h-4 bg-orange-500 rounded-full border-2 border-white"></span>
+                            <h5 class="font-bold text-gray-900">Step 1: 릴스(Reels) 공략</h5>
+                            <p class="text-sm text-gray-600 mt-1">초기 유입의 핵심. 명대사 타이포그래피, 1분 요약(2차 가공 필수) 주 2~3회 업로드.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-1 w-4 h-4 bg-gray-300 rounded-full border-2 border-white"></span>
+                            <h5 class="font-bold text-gray-900">Step 2: 해시태그 & 속도전</h5>
+                            <p class="text-sm text-gray-600 mt-1">방영 중인 드라마(#눈물의여왕 등) 방영 직후 1시간 내 업로드로 트래픽 선점.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-1 w-4 h-4 bg-gray-300 rounded-full border-2 border-white"></span>
+                            <h5 class="font-bold text-gray-900">Step 3: 정보성 콘텐츠</h5>
+                            <p class="text-sm text-gray-600 mt-1">"이번 주 라인업", "작가별 특징" 등 저장 공유를 부르는 콘텐츠 배치.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Content Lab (The Core Portfolio) -->
+        <section id="content-lab" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-6 bg-gray-50 border-b border-gray-100">
+                <div class="mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">03. 포트폴리오 콘텐츠 랩</h3>
+                    <p class="text-gray-500 mt-1">단순 감상이 아닌, PD의 역량을 보여주는 3가지 핵심 콘텐츠 기둥(Pillar)입니다. 탭을 눌러 예시를 확인하세요.</p>
+                </div>
+                
+                <!-- Tabs -->
+                <div class="flex space-x-6 border-b border-gray-200">
+                    <button onclick="switchTab('analysis')" id="tab-analysis" class="active-tab pb-3 text-sm font-medium transition focus:outline-none">
+                        A. 기획 분석 (Data)
+                    </button>
+                    <button onclick="switchTab('planning')" id="tab-planning" class="pb-3 text-sm font-medium text-gray-500 hover:text-gray-700 transition focus:outline-none">
+                        B. 가상 기획 (Creative)
+                    </button>
+                    <button onclick="switchTab('character')" id="tab-character" class="pb-3 text-sm font-medium text-gray-500 hover:text-gray-700 transition focus:outline-none">
+                        C. 캐릭터 해부 (Deep Dive)
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Content A: Analysis -->
+                <div id="content-analysis" class="block animate-fade-in">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-2">"이 드라마, 왜 터졌을까?"</h4>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                시청률 추이, 화제성 데이터, 타겟 시청층을 분석하여 <span class="font-bold text-orange-600">시장 분석 능력</span>을 보여줍니다.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-700 bg-gray-50 p-4 rounded-lg">
+                                <li class="flex items-center">✅ <strong>형식:</strong> 카드뉴스 (6~8장)</li>
+                                <li class="flex items-center">✅ <strong>포인트:</strong> 데이터에 기반한 근거 제시</li>
+                                <li class="flex items-center">✅ <strong>어필 역량:</strong> 데이터 해석, 트렌드 파악</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                            <h5 class="text-center text-sm font-bold text-gray-500 mb-2">예시: 시청률 vs 화제성 상관관계 분석</h5>
+                            <div class="chart-container">
+                                <canvas id="analysisChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content B: Planning -->
+                <div id="content-planning" class="hidden animate-fade-in">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-2">"만약 내가 리메이크한다면?"</h4>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                종영작이나 웹툰을 선정해 가상 캐스팅과 마케팅 포인트를 제안하며 <span class="font-bold text-orange-600">기획력</span>을 증명합니다.
+                            </p>
+                            <div class="bg-yellow-50 border border-yellow-100 p-4 rounded-lg">
+                                <h5 class="font-bold text-yellow-800 text-sm mb-2">💡 기획안 예시 작성 팁</h5>
+                                <p class="text-xs text-yellow-700">로그라인(한 줄 요약)을 매력적으로 뽑는 것이 핵심입니다. 옛날 드라마를 현대적 감성으로 재해석해보세요.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive Logline Card -->
+                        <div class="bg-gray-800 text-white p-6 rounded-xl shadow-lg relative group cursor-pointer" onclick="toggleFlip(this)">
+                            <div class="absolute top-4 right-4 text-gray-500 text-xs">Click to Flip ↻</div>
+                            <!-- Front -->
+                            <div class="transition-opacity duration-300" id="card-front">
+                                <span class="bg-orange-600 text-xs px-2 py-1 rounded text-white font-bold">PROJECT: RE-MAKE</span>
+                                <h3 class="text-2xl font-bold mt-4 mb-2">커피프린스 1호점 (2024 Ver.)</h3>
+                                <p class="text-gray-400 text-sm">원작: 2007년 MBC 드라마</p>
+                                <div class="mt-8 text-center text-gray-300 text-sm border border-gray-600 rounded p-2">
+                                    로그라인 확인하기
+                                </div>
+                            </div>
+                            <!-- Back (Hidden by default logic, tailored for simple toggle here) -->
+                            <div class="hidden" id="card-back">
+                                <h4 class="text-lg font-bold text-orange-400 mb-2">2024 기획 로그라인</h4>
+                                <p class="text-sm leading-relaxed text-gray-200">
+                                    "AI 바리스타 로봇에게 밀려 폐업 위기에 처한 아날로그 카페. 
+                                    생계형 남장여자 알바생과 재벌 3세 점장이 인간 감성의 가치를 증명하며 사랑에 빠지는 휴먼 로맨스."
+                                </p>
+                                <div class="mt-4 pt-4 border-t border-gray-700">
+                                    <div class="text-xs text-gray-400">가상 캐스팅:</div>
+                                    <div class="font-bold text-sm">최한결 역: OO (트렌디함)</div>
+                                    <div class="font-bold text-sm">고은찬 역: OO (중성적 매력)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content C: Character -->
+                <div id="content-character" class="hidden animate-fade-in">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-2">"캐릭터 해부 & MBTI"</h4>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                주/조연 캐릭터의 서사를 분석하고 인물 관계도를 재구성하여 <span class="font-bold text-orange-600">대본 분석력</span>을 어필합니다.
+                            </p>
+                            <div class="bg-blue-50 border border-blue-100 p-4 rounded-lg space-y-2">
+                                <p class="text-xs text-blue-800"><strong>🔍 분석 포인트:</strong> 캐릭터의 결핍과 욕망 분석</p>
+                                <p class="text-xs text-blue-800"><strong>🤝 관계성:</strong> 혐관(혐오 관계), 구원 서사 등 키워드 추출</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col items-center">
+                            <h5 class="text-center text-sm font-bold text-gray-500 mb-2">예시: 악역 캐릭터 입체성 분석</h5>
+                            <div class="chart-container">
+                                <canvas id="characterChart"></canvas>
+                            </div>
+                            <p class="text-xs text-center text-gray-400 mt-2">단순한 악역이 아닌 입체적인 성격을 시각화</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Routine & Conclusion -->
+        <section id="routine" class="grid md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">📅 주간 업로드 루틴 (예시)</h3>
+                    <p class="text-gray-500 text-sm">현재 방영작(70%) + 종영 명작(30%) 비율 유지</p>
+                </div>
+                <!-- CSS Grid Calendar -->
+                <div class="grid grid-cols-7 gap-2 text-center text-sm">
+                    <div class="text-gray-400 font-medium pb-2">월</div>
+                    <div class="text-gray-400 font-medium pb-2">화</div>
+                    <div class="text-gray-400 font-medium pb-2">수</div>
+                    <div class="text-gray-400 font-medium pb-2">목</div>
+                    <div class="text-gray-400 font-medium pb-2">금</div>
+                    <div class="text-gray-400 font-medium pb-2">토</div>
+                    <div class="text-gray-400 font-medium pb-2">일</div>
+
+                    <!-- Cells -->
+                    <div class="p-3 bg-gray-50 rounded text-gray-300">휴식</div>
+                    <div class="p-3 bg-orange-100 text-orange-800 rounded font-bold border border-orange-200 cursor-pointer hover:bg-orange-200 transition" title="현재 방영작 리뷰/분석">
+                        🔥 업로드<br><span class="text-xs font-normal">방영작 리뷰</span>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded text-gray-300">기획</div>
+                    <div class="p-3 bg-orange-100 text-orange-800 rounded font-bold border border-orange-200 cursor-pointer hover:bg-orange-200 transition" title="정보성 콘텐츠/릴스">
+                        🔥 업로드<br><span class="text-xs font-normal">정보/릴스</span>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded text-gray-300">소통</div>
+                    <div class="p-3 bg-gray-50 rounded text-gray-300">촬영</div>
+                    <div class="p-3 bg-blue-100 text-blue-800 rounded font-bold border border-blue-200 cursor-pointer hover:bg-blue-200 transition" title="종영 명작 분석/가상 기획">
+                        🧊 업로드<br><span class="text-xs font-normal">명작/기획</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Link Strategy -->
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 text-white p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+                <div>
+                    <h4 class="text-lg font-bold mb-2">➕ Plus Tip: 블로그 병행</h4>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        인스타그램은 '요약'과 '시각화'에 집중하고, 프로필 링크에 블로그를 연결하세요. 긴 호흡의 비평문과 상세 기획안은 블로그에 아카이빙하면 완벽한 포트폴리오가 됩니다.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-700">
+                    <p class="text-center font-bold text-orange-400">"꾸준함이 최고의 재능입니다."</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-100 py-8 text-center text-gray-500 text-sm">
+        <p>© 2024 Drama PD Portfolio Guide. Inspired by your passion.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Store
+        const appState = {
+            currentTab: 'analysis'
+        };
+
+        const copyrightData = [
+            { type: 'safe', title: '공식 스틸컷 & 포스터', desc: '방송사 공식 홈페이지나 SNS에 배포된 홍보용 이미지는 출처 표기 시 비교적 안전합니다.', icon: '✅' },
+            { type: 'safe', title: '텍스트 & 디자인(카드뉴스)', desc: '장면 캡처 대신 배경을 흐리게 하고 텍스트(대사, 분석) 위주로 디자인하면 에디팅 능력을 보여줄 수 있습니다.', icon: '🎨' },
+            { type: 'risky', title: '방송 영상 직접 업로드', desc: '방송사 로고가 박힌 영상을 그대로 올리면 즉시 차단될 확률이 매우 높습니다.', icon: '🚫' },
+            { type: 'strategy', title: '2차 가공 (Remix)', desc: '공식 릴스를 리믹스하거나, 화면 전환 효과/해설을 넣어 2차 창작물임을 강조해야 합니다.', icon: '🎬' }
+        ];
+
+        // 1. Render Copyright Section
+        function renderCopyright() {
+            const container = document.getElementById('copyright-list');
+            container.innerHTML = copyrightData.map(item => `
+                <div class="flex items-start p-3 rounded-lg ${item.type === 'risky' ? 'bg-red-50 border border-red-100' : 'bg-gray-50 border border-gray-100'} hover:bg-white transition cursor-default">
+                    <span class="text-2xl mr-3">${item.icon}</span>
+                    <div>
+                        <div class="font-bold text-sm text-gray-800">${item.title}</div>
+                        <div class="text-xs text-gray-500 mt-1 leading-snug">${item.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 2. Tab Switching Logic
+        function switchTab(tabName) {
+            // Update State
+            appState.currentTab = tabName;
+
+            // Update Buttons
+            ['analysis', 'planning', 'character'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    btn.classList.add('active-tab', 'text-orange-600');
+                    btn.classList.remove('text-gray-500');
+                } else {
+                    btn.classList.remove('active-tab', 'text-orange-600');
+                    btn.classList.add('text-gray-500');
+                }
+            });
+
+            // Update Content Visibility
+            ['analysis', 'planning', 'character'].forEach(t => {
+                const content = document.getElementById(`content-${t}`);
+                if (t === tabName) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        // 3. Flip Card Logic
+        function toggleFlip(element) {
+            const front = element.querySelector('#card-front');
+            const back = element.querySelector('#card-back');
+            
+            if (front.classList.contains('hidden')) {
+                front.classList.remove('hidden');
+                back.classList.add('hidden');
+            } else {
+                front.classList.add('hidden');
+                back.classList.remove('hidden');
+            }
+        }
+
+        // 4. Initialize Charts (Chart.js)
+        function initCharts() {
+            // A. Analysis Chart (Line + Bar Combo)
+            const ctxAnalysis = document.getElementById('analysisChart').getContext('2d');
+            new Chart(ctxAnalysis, {
+                type: 'bar',
+                data: {
+                    labels: ['1주차', '2주차', '3주차', '4주차', '5주차', '6주차'],
+                    datasets: [
+                        {
+                            label: '시청률 (%)',
+                            data: [3.5, 4.2, 5.8, 8.1, 12.4, 15.2],
+                            borderColor: '#ea580c', // Orange-600
+                            backgroundColor: '#ea580c',
+                            type: 'line',
+                            yAxisID: 'y',
+                            tension: 0.3
+                        },
+                        {
+                            label: 'SNS 언급량 (건)',
+                            data: [1200, 2500, 5000, 15000, 22000, 35000],
+                            backgroundColor: 'rgba(59, 130, 246, 0.5)', // Blue-500
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: '시청률' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: '언급량' }
+                        }
+                    }
+                }
+            });
+
+            // C. Character Radar Chart
+            const ctxChar = document.getElementById('characterChart').getContext('2d');
+            new Chart(ctxChar, {
+                type: 'radar',
+                data: {
+                    labels: ['카리스마', '도덕성', '지능', '결핍', '권력욕', '공감능력'],
+                    datasets: [{
+                        label: '주인공 (성장형)',
+                        data: [40, 90, 70, 80, 20, 95],
+                        fill: true,
+                        backgroundColor: 'rgba(234, 88, 12, 0.2)',
+                        borderColor: '#ea580c',
+                        pointBackgroundColor: '#ea580c',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#ea580c'
+                    }, {
+                        label: '빌런 (지능형)',
+                        data: [90, 20, 95, 90, 100, 10],
+                        fill: true,
+                        backgroundColor: 'rgba(31, 41, 55, 0.2)',
+                        borderColor: '#1f2937',
+                        pointBackgroundColor: '#1f2937',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#1f2937'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: { borderWidth: 2 }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCopyright();
+            initCharts();
+        });
+
+    </script>
+</body>
+</html>
